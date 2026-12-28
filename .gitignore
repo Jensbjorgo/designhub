@@ -1,0 +1,22 @@
+# OS og editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Hemmeligheter skal aldri inn i repoet
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials*.json
+
+# Avhengigheter og bygg, om de dukker opp senere
+node_modules/
+dist/
+*.log
+
+# Lokale verktøyfiler fra editor-utvidelser
+.github/modernize/

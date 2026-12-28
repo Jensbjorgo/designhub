@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Bla gjennom designretninger i en 3D-sylinder, og tilpass farger, fonter og plassering før du bygger.">
+  <title>Designhub</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span></div>
+
+  <div class="loader" id="loader" aria-hidden="true"><span class="loader-num" id="loader-num">000</span></div>
+
+  <main id="hub" class="hub">
+    <h1 class="sr-only">Designhub</h1>
+
+    <section class="intro" id="intro" aria-label="Designhub">
+      <pre class="logo" id="logo" aria-hidden="true"></pre>
+      <p class="intro-line">Finn en retning. Gjør den til din.</p>
+      <button class="scroll-cue" id="scroll-cue" type="button">
+        <span>Til hjulet</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+      </button>
+    </section>
+
+    <section class="wheel" id="wheel" aria-label="Designer">
+      <div class="bigname" aria-hidden="true"><span id="bigname"></span></div>
+
+      <header class="topbar">
+        <p class="count" aria-hidden="true"><span id="count-cur">01</span><span class="count-all" id="count-all">/10</span></p>
+      </header>
+
+      <div class="stage-wrap">
+        <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="karusell" aria-label="Designer. Piltastene blar, Enter åpner.">
+          <div class="ring" id="ring"></div>
+        </div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+
+      <div class="dock glass" id="dock">
+        <ul class="dock-swatches" id="dock-swatches" aria-hidden="true"></ul>
+        <span class="dock-edited" id="dock-edited" hidden>Tilpasset</span>
+        <a class="dock-open" id="open-btn" href="#/">Åpne</a>
+      </div>
+
+      <nav class="rail" aria-label="Alle design"><div class="rail-track" id="rail"></div></nav>
+    </section>
+  </main>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="bubble" id="bubble"></span>
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section id="editor" class="editor" hidden aria-label="Editor"></section>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

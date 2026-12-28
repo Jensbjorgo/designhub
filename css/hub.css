@@ -1,0 +1,408 @@
+/* Forsiden. Rommet tar farge etter designet som står foran. */
+
+@property --hub-bg { syntax: '<color>'; inherits: true; initial-value: #0b1533; }
+@property --hub-ink { syntax: '<color>'; inherits: true; initial-value: #eef1ff; }
+@property --hub-accent { syntax: '<color>'; inherits: true; initial-value: #6ef0c8; }
+
+:root {
+  --hub-bg: #0b1533;
+  --hub-ink: #eef1ff;
+  --hub-accent: #6ef0c8;
+  --wordmark: 'Instrument Serif', Georgia, serif;
+  --numeral: 'Archivo', system-ui, sans-serif;
+}
+
+body.on-hub {
+  background: var(--hub-bg);
+  color: var(--hub-ink);
+  transition: --hub-bg .9s cubic-bezier(.6, 0, .2, 1), --hub-ink .9s cubic-bezier(.6, 0, .2, 1), --hub-accent .9s ease;
+}
+body.on-hub .orbs { display: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* To skjermer: logoen, så hjulet. Rullingen låser seg til hver av dem. */
+:root:has(body.on-hub) { scroll-snap-type: y mandatory; }
+.hub { position: relative; z-index: 1; }
+.intro, .wheel {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  isolation: isolate;
+}
+.wheel { display: grid; grid-template-rows: auto 1fr auto auto; }
+
+/* Logoen */
+.intro {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(22px, 4vh, 44px);
+  padding: 0 4vw;
+}
+.logo {
+  margin: 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 20px;
+  line-height: 1;
+  white-space: pre;
+  letter-spacing: 0;
+  color: var(--hub-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.logo-line { display: inline; }
+.logo b { font-weight: 400; }
+.logo i { font-style: normal; color: var(--hub-accent); }
+.intro-line {
+  margin: 0;
+  font-family: var(--wordmark);
+  font-style: italic;
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.1;
+  text-align: center;
+}
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4vh, 40px);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px 0 24px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hub-ink) 22%, transparent);
+  background: color-mix(in srgb, var(--hub-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--hub-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scroll-cue svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 50% { translate: 0 4px; } }
+
+/* Det store navnet bak sylinderen */
+.bigname {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bigname span {
+  display: block;
+  white-space: nowrap;
+  line-height: .8;
+  padding-bottom: .08em;
+  color: color-mix(in srgb, var(--hub-ink) 11%, var(--hub-bg));
+  translate: 0 -4vh;
+}
+.bigname i { display: inline-block; font-style: inherit; }
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 22px clamp(20px, 3vw, 44px) 0;
+}
+.count {
+  margin: 0;
+  font-family: var(--numeral);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: .8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.count-all { font-size: .38em; font-weight: 600; opacity: .5; margin-left: 4px; }
+
+/* Huset: veggene er designene, sett utenfra. */
+.stage-wrap { position: relative; display: grid; align-items: center; min-height: 0; }
+.stage {
+  position: relative;
+  height: calc(var(--card-h, 500px) + 40px);
+  perspective: var(--persp, 1000px);
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+.stage::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: calc(var(--card-w, 600px) * 2.6); height: 60px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .35), transparent); pointer-events: none; z-index: -1; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+
+.card {
+  position: absolute;
+  left: calc(var(--card-w, 600px) / -2);
+  top: calc(var(--card-h, 500px) / -2);
+  width: var(--card-w, 600px);
+  height: var(--card-h, 500px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Bilderammen: en tynn, lys glasskant rundt hvert design. Hover skalerer
+   rammen i sitt eget plan, så den vokser rett ut fra midten. */
+.card-frame {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  border-radius: 16px;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .06) 38%, rgba(255, 255, 255, .02) 62%, rgba(255, 255, 255, .14)),
+    color-mix(in srgb, var(--hub-bg) 70%, #000);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: scale .9s cubic-bezier(.25, .8, .25, 1), box-shadow .6s ease;
+}
+/* Veggene som vender bort, tegnes ikke i det hele tatt. */
+.card.is-off { visibility: hidden; }
+.card-host { --hub-bg: initial; --hub-ink: initial; --hub-accent: initial; }
+.card.is-off .card-clip { content-visibility: hidden; }
+.card-clip {
+  position: absolute;
+  inset: var(--mat, 12px);
+  overflow: hidden;
+  clip-path: inset(0 round 6px);
+  border-radius: 6px;
+  background: var(--hub-bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+}
+/* Lyset slukkes i rammene du ikke ser rett på. */
+.card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: #04050b;
+  opacity: 0;
+}
+/* Hover: rammen foran løfter seg og lyser opp, de andre tenner lyset litt. */
+@media (hover: hover) {
+  .card.is-front:hover .card-frame {
+    scale: 1.16;
+    transition-duration: 1.6s, .8s;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--hub-accent) 70%, #fff),
+      inset 0 1px 0 rgba(255, 255, 255, .5),
+      0 0 0 4px color-mix(in srgb, var(--hub-accent) 28%, transparent),
+      0 30px 60px -24px color-mix(in srgb, var(--hub-accent) 55%, transparent);
+  }
+  .card:not(.is-front):hover .card-shade { opacity: .12 !important; transition: opacity .25s ease; }
+}
+/* Når et rom blir valgt, går et lysstreif over veggen. */
+.card-clip::before {
+  content: '';
+  position: absolute;
+  inset: -10% -60%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .32) 49%, rgba(255, 255, 255, .08) 54%, transparent 60%);
+  translate: -100% 0;
+}
+.card.is-front .card-clip::before { animation: sheen 1.2s .1s cubic-bezier(.5, 0, .2, 1) both; }
+@keyframes sheen { from { translate: -100% 0; } to { translate: 100% 0; } }
+.stage:focus-visible .card.is-front .card-frame { outline: 3px solid var(--hub-accent); outline-offset: 4px; }
+.card-host { width: 1280px; transform-origin: 0 0; pointer-events: none; }
+
+/* Teller, dokk og bånd ligger over veggene. */
+.wheel .topbar, .wheel .dock, .wheel .rail { position: relative; z-index: 2; }
+.wheel .rail { background: var(--hub-bg); }
+
+/* På vei inn i et rom forsvinner alt annet. */
+.wheel .topbar, .wheel .dock, .wheel .rail, .wheel .bigname { transition: opacity .45s ease; }
+.wheel.is-entering .topbar, .wheel.is-entering .dock, .wheel.is-entering .rail, .wheel.is-entering .bigname { opacity: 0; transition-duration: .25s; }
+
+/* Plusskortet */
+.card-plus .card-clip { background: color-mix(in srgb, #ffffff 78%, var(--hub-accent)); }
+.plus-face {
+  position: absolute;
+  inset: 6%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  border: 2px dashed rgba(22, 27, 58, .28);
+  border-radius: 4px;
+  color: #161b3a;
+}
+.plus-mark { font-family: 'Unbounded', system-ui, sans-serif; font-weight: 300; font-size: min(calc(var(--card-w, 300px) * .3), calc(var(--card-h, 300px) * .36)); line-height: .8; }
+.plus-text { font-family: 'Unbounded', system-ui, sans-serif; font-weight: 500; font-size: min(calc(var(--card-w, 300px) * .06), 40px); }
+.card-host { width: 1280px; transform-origin: 0 0; pointer-events: none; }
+
+/* Dokken: farger og åpne */
+.dock {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 7px 7px 14px;
+  border-radius: 999px;
+  margin-bottom: clamp(12px, 2.4vh, 26px);
+  background: color-mix(in srgb, var(--hub-bg) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hub-ink) 16%, transparent);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .5);
+}
+.dock-swatches { display: flex; list-style: none; margin: 0; padding: 0; }
+.dock-swatches li { width: 26px; height: 26px; border-radius: 50%; margin-right: -7px; box-shadow: 0 0 0 2px var(--hub-bg); }
+.dock-swatches li:last-child { margin-right: 0; }
+.dock-edited { font-size: 15px; font-weight: 600; padding-left: 6px; }
+.dock-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--hub-ink);
+  color: var(--hub-bg);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Løpebånd med alle navnene */
+.rail {
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--hub-ink) 18%, transparent);
+  padding-block: 12px 14px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.rail-track { display: flex; width: max-content; animation: rail 48s linear infinite; }
+.rail:hover .rail-track, .rail:focus-within .rail-track { animation-play-state: paused; }
+.rail button {
+  border: 0;
+  background: none;
+  color: var(--hub-ink);
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.1;
+  padding: 0 28px;
+  cursor: pointer;
+  opacity: .38;
+  transition: opacity .3s ease;
+  white-space: nowrap;
+}
+.rail button::after { content: ''; display: inline-block; width: .22em; height: .22em; border-radius: 50%; background: currentColor; margin-left: 56px; vertical-align: middle; opacity: .5; }
+.rail button:hover, .rail button.is-active { opacity: 1; }
+@keyframes rail { to { transform: translateX(-50%); } }
+
+/* Såpebobla */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 190;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  scale: .16;
+  transition: opacity .25s ease, scale .45s cubic-bezier(.3, 1.5, .5, 1);
+}
+.cursor.is-on { opacity: 1; scale: .24; }
+.cursor.is-link { scale: .46; }
+.cursor.is-big { scale: 1; }
+.cursor.is-popped { opacity: 0; scale: 1.15; transition: opacity .08s linear, scale .08s linear; }
+.bubble {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 27%, rgba(255, 255, 255, .95) 0 5%, rgba(255, 255, 255, 0) 13%),
+    radial-gradient(ellipse 30% 14% at 66% 82%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .1) 72%, rgba(255, 255, 255, .5) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset -8px -10px 22px -8px rgba(120, 190, 255, .45), 0 10px 26px -12px rgba(0, 0, 0, .35);
+}
+/* Regnbuehinnen i kanten */
+.bubble::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #ff9fd8, #a3b8ff, #8ff3e0, #fff3a0, #ffb0c8, #b49dff, #ff9fd8);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 76%, #000 100%);
+  mask: radial-gradient(circle, transparent 60%, #000 76%, #000 100%);
+  opacity: .7;
+  mix-blend-mode: screen;
+  animation: swirl 6s linear infinite;
+}
+@keyframes swirl { to { rotate: 1turn; } }
+.cursor.is-holding .bubble { animation: wobble .42s ease-in-out infinite alternate; }
+.cursor.is-holding .bubble::before { animation-duration: 1.4s; opacity: .95; }
+@keyframes wobble {
+  0% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+  50% { border-radius: 53% 47% 51% 49% / 47% 53% 48% 52%; }
+  100% { border-radius: 48% 52% 47% 53% / 52% 48% 53% 47%; }
+}
+.cursor-label { position: relative; font-weight: 700; font-size: 16px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 14px rgba(0, 0, 0, .45); opacity: 0; transition: opacity .2s ease; }
+.cursor.is-big .cursor-label { opacity: 1; }
+.cursor.nudge .bubble, .cursor.nudge .cursor-label { animation: nudge .4s ease; }
+@keyframes nudge { 30% { translate: -6px 0; } 60% { translate: 5px 0; } }
+.pop-flash, .drop { position: fixed; z-index: 191; pointer-events: none; border-radius: 50%; }
+.pop-flash { translate: -50% -50%; border: 2px solid rgba(255, 255, 255, .85); box-shadow: 0 0 24px rgba(160, 200, 255, .6), inset 0 0 18px rgba(255, 190, 230, .5); }
+.drop {
+  margin: -4px 0 0 -4px;
+  background: radial-gradient(circle at 35% 30%, #fff 0 22%, rgba(190, 220, 255, .75) 45%, rgba(255, 170, 220, .55) 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, .6);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.on-hub, body.on-hub a, body.on-hub button, body.on-hub .stage, body.on-hub .card { cursor: none; }
+}
+
+/* Laster */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  align-items: end;
+  padding: 0 clamp(20px, 3vw, 44px) 2vh;
+  background: var(--hub-bg);
+  color: var(--hub-ink);
+}
+.loader-num {
+  font-family: var(--numeral);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 34vh;
+  line-height: .8;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.loader.is-done { clip-path: inset(0 0 100% 0); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1); }
+
+/* Korn */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body:not(.on-hub) .grain { opacity: .06; }
+
+@media (max-width: 760px) {
+  .rail button { padding: 0 18px; }
+  .rail button::after { margin-left: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-track, .bubble, .bubble::before, .scroll-cue svg { animation: none !important; }
+  .card.is-front .card-clip::before { animation: none; }
+  :root:has(body.on-hub) { scroll-snap-type: none; }
+}
