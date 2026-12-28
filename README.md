@@ -1,5 +1,7 @@
 # Designhub
 
+Prøv den her: https://jensbjorgo.github.io/designhub/
+
 En personlig samling designretninger for små nettspill og sidene rundt dem, pluss noen sider som ikke er spill (en CV formet som en kvittering og en turløype tegnet som et kart). Forsiden åpner med en stor ASCII-logo. Rull ned til hjulet, en sylinder der hvert design er en vegg. Snurr den for å bla, og hold inne for å zoome inn i designet. Åpne et design, og du kan endre farger, fonter, hjørner og luft, flytte elementer, skrive om tekst og endre rekkefølgen på seksjonene. Du kan også starte fra en tom side og bygge den opp av ferdige seksjoner. Når du er fornøyd, laster du ned resultatet som en selvstendig HTML-fil.
 
 ## Kjør lokalt
